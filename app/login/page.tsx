@@ -20,8 +20,8 @@ export default function LoginPage() {
 
   // Strict email validation (practical RFC-like regex)
   const isValidEmail = (value: string) => {
-    // Require standard email format and force TLD to be .com
-    const re = /^(([^<>()[\]\\.,;:\s@\"]+(?:\.[^<>()[\]\\.,;:\s@\"]+)*)|(".+"))@((?:[a-zA-Z0-9-]+\.)+com)$/
+    // Basic email format validation (allow any TLD)
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     return re.test(String(value).toLowerCase())
   }
 
@@ -37,8 +37,6 @@ export default function LoginPage() {
 
     if (!password) {
       newErrors.password = "Password is required"
-    } else if (password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters"
     }
 
     setErrors(newErrors)

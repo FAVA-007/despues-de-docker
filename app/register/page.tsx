@@ -24,7 +24,7 @@ export default function RegisterPage() {
 
   // Reuse same strict email validation as Login (require .com TLD)
   const isValidEmail = (value: string) => {
-    const re = /^(([^<>()[\]\\.,;:\s@\"]+(?:\.[^<>()[\]\\.,;:\s@\"]+)*)|(".+"))@((?:[a-zA-Z0-9-]+\.)+com)$/
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     return re.test(String(value).toLowerCase())
   }
 

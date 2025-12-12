@@ -4,6 +4,15 @@ import bcrypt from "bcryptjs"
 // This is a placeholder for database connection
 const mockUsers: any[] = []
 
+// Default user that always can log in
+const DEFAULT_USER = {
+  id: "default-1",
+  name: "Default User",
+  email: "user@gmail.com",
+  role: "tutor",
+  // plain password is '1234' (we'll compare directly in the route)
+}
+
 export async function POST(request: NextRequest) {
   try {
     const { email, password } = await request.json()
@@ -18,6 +27,26 @@ export async function POST(request: NextRequest) {
     }
 
     // Find user (in production, query your database)
+    // Allow default built-in user (case-insensitive email)
+    if (email.toLowerCase() === DEFAULT_USER.email.toLowerCase() && password === "1234") {
+      const token = Buffer.from(JSON.stringify({ userId: DEFAULT_USER.id, email: DEFAULT_USER.email })).toString(
+        "base64",
+      )
+
+      return NextResponse.json(
+        {
+          token,
+          user: {
+            id: DEFAULT_USER.id,
+            name: DEFAULT_USER.name,
+            email: DEFAULT_USER.email,
+            role: DEFAULT_USER.role,
+          },
+        },
+        { status: 200 },
+      )
+    }
+
     const user = mockUsers.find((u) => u.email === email)
 
     if (!user) {
